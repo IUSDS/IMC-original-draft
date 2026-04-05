@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ffprobe -v quiet -print_format json -show_streams -show_format c:/Users/DELL/Desktop/imc-rentals/public/videos/hero.mp4)",
+      "Bash(python -c \":*)",
+      "Bash(where ffmpeg:*)",
+      "Bash(winget list:*)",
+      "Bash(scoop --version)",
+      "Bash(choco --version)",
+      "Bash(where node:*)",
+      "Bash(npm install:*)",
+      "Bash(node -e \"const p = require\\(''ffmpeg-static''\\); console.log\\(p\\);\")",
+      "Bash(\"./node_modules/ffmpeg-static/ffmpeg.exe\" -i \"public/videos/hero.mp4\")",
+      "Bash(\"./node_modules/ffmpeg-static/ffmpeg.exe\" -i \"public/videos/hero.mp4\" -c:v libx264 -profile:v high -level:v 4.1 -vf \"scale=1280:720:flags=lanczos,fps=25\" -g 1 -bf 0 -crf 28 -an -movflags +faststart -pix_fmt yuv420p -y \"public/videos/hero_opt.mp4\")",
+      "Bash(mv hero.mp4 hero_original.mp4)",
+      "Bash(mv hero_opt.mp4 hero.mp4)",
+      "Bash(\"./node_modules/ffmpeg-static/ffmpeg.exe\" -i \"public/videos/hero.mp4\" -c:v libx264 -profile:v high -level:v 4.1 -vf \"scale=1280:720:flags=lanczos,fps=24\" -g 1 -bf 0 -crf 28 -an -movflags +faststart -pix_fmt yuv420p -y \"public/videos/hero_opt.mp4\")",
+      "Bash(\"./node_modules/ffmpeg-static/ffmpeg.exe\" -i \"public/videos/hero_original.mp4\")",
+      "Bash(\"./node_modules/ffmpeg-static/ffmpeg.exe\" -i \"public/videos/hero_original.mp4\" -c:v libx264 -profile:v high -level:v 4.2 -vf \"fps=24\" -g 1 -bf 0 -crf 20 -an -movflags +faststart -pix_fmt yuv420p -y \"public/videos/hero_scrub.mp4\")",
+      "Bash(mv hero.mp4 hero_720p_backup.mp4)",
+      "Bash(mv hero_scrub.mp4 hero.mp4)",
+      "Bash(\"./node_modules/ffmpeg-static/ffmpeg.exe\" -i \"public/videos/hero.mp4\" -ss 00:00:00 -to 00:00:25 -c copy -y \"public/videos/hero_trim.mp4\")",
+      "Bash(mv hero.mp4 hero_30s_backup.mp4)",
+      "Bash(mv hero_trim.mp4 hero.mp4)",
+      "Bash(wmic logicaldisk:*)",
+      "Bash(rm public/videos/hero_30s_backup.mp4 public/videos/hero_720p_backup.mp4 public/videos/hero_original.mp4)",
+      "Bash(npm uninstall:*)",
+      "Bash(\"./node_modules/ffmpeg-static/ffmpeg.exe\" -i \"public/videos/hero.mp4\" -c:v libx264 -profile:v baseline -level:v 3.1 -vf \"scale=960:540:flags=lanczos,fps=24\" -g 15 -bf 0 -crf 26 -an -movflags +faststart -pix_fmt yuv420p -y \"public/videos/hero-mobile.mp4\")",
+      "Bash(npm --prefix \"c:/Users/DELL/Desktop/imc-rentals\" uninstall ffmpeg-static)"
+    ]
+  }
+}

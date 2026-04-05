@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>IMC Prestige Rentals — Beyond Ordinary</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Gold scroll progress bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- ── Fullscreen Fixed Video Background ────────────────── -->
+  <div class="video-bg">
+    <video
+      id="bgVideo"
+      src="./videos/hero.mp4"
+      muted
+      playsinline
+      webkit-playsinline
+      preload="metadata"
+      disablepictureinpicture
+    ></video>
+  </div>
+
+  <!-- ── Overlay Navigation ──────────────────────────────── -->
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#" class="nav__logo">IMC <em>Rentals</em></a>
+    <ul class="nav__links" role="list">
+      <li><a href="#">Fleet</a></li>
+      <li><a href="#">Experience</a></li>
+      <li><a href="#">Membership</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Scroll Indicator ────────────────────────────────── -->
+  <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+    <div class="scroll-hint__mouse">
+      <div class="scroll-hint__dot"></div>
+    </div>
+    <span>Scroll</span>
+  </div>
+
+  <!-- ── Scrollable Content Overlay ────────────────────── -->
+  <main class="scroll-wrap" id="scrollWrap">
+
+    <!-- §1  Hero · Center ────────────────────────────── -->
+    <section class="scene scene--center">
+      <div class="block" data-reveal>
+        <p class="block__label">Prestige Fleet · Est. 2015</p>
+        <h1 class="block__heading">
+          Beyond<br>
+          <strong>Ordinary</strong>
+        </h1>
+        <p class="block__body">
+          Handpicked machines. Singular experiences. Every drive
+          curated for those who demand the extraordinary.
+        </p>
+        <a href="#" class="block__cta">Explore Fleet <span>→</span></a>
+        <div class="block__stats">
+          <div>
+            <span class="stat-num">200+</span>
+            <span class="stat-lbl">Vehicles</span>
+          </div>
+          <div>
+            <span class="stat-num">47</span>
+            <span class="stat-lbl">Marques</span>
+          </div>
+          <div>
+            <span class="stat-num">12</span>
+            <span class="stat-lbl">Cities</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gap" aria-hidden="true"></div>
+
+    <!-- §2  The Experience · Left ───────────────────── -->
+    <section class="scene scene--left">
+      <div class="block" data-reveal>
+        <hr class="block__rule" aria-hidden="true" />
+        <p class="block__label">The Experience</p>
+        <h2 class="block__heading">
+          Crafted For<br>
+          The <strong>Elite</strong>
+        </h2>
+        <p class="block__body">
+          White-glove concierge delivery, bespoke itineraries,
+          and a dedicated curator on call — 24 hours a day.
+        </p>
+        <a href="#" class="block__cta">Our Services <span>→</span></a>
+      </div>
+    </section>
+
+    <div class="gap" aria-hidden="true"></div>
+
+    <!-- §3  The Fleet · Right ───────────────────────── -->
+    <section class="scene scene--right">
+      <div class="block" data-reveal>
+        <hr class="block__rule" aria-hidden="true" />
+        <p class="block__label">The Fleet</p>
+        <h2 class="block__heading">
+          Machines That<br>
+          <strong>Move</strong> the Soul
+        </h2>
+        <p class="block__body">
+          From track-bred hypercars to open-air grand tourers —
+          every vehicle in our fleet tells a story worth living.
+        </p>
+        <a href="#" class="block__cta">View All Vehicles <span>→</span></a>
+      </div>
+    </section>
+
+    <div class="gap" aria-hidden="true"></div>
+
+    <!-- §4  Membership · Center ─────────────────────── -->
+    <section class="scene scene--center">
+      <div class="block" data-reveal>
+        <p class="block__label">Motor Club Membership</p>
+        <h2 class="block__heading">
+          Membership<br>
+          <strong>Unlocks</strong> Everything
+        </h2>
+        <p class="block__body">
+          Unlimited access. Priority reservations.
+          Members-only experiences that push the boundary
+          between desire and reality.
+        </p>
+        <a href="#" class="block__cta">Join the Club <span>→</span></a>
+        <div class="block__stats">
+          <div>
+            <span class="stat-num">∞</span>
+            <span class="stat-lbl">Miles</span>
+          </div>
+          <div>
+            <span class="stat-num">24/7</span>
+            <span class="stat-lbl">Concierge</span>
+          </div>
+          <div>
+            <span class="stat-num">0</span>
+            <span class="stat-lbl">Compromises</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gap" aria-hidden="true"></div>
+
+    <!-- §5  Final CTA · Left ────────────────────────── -->
+    <section class="scene scene--left">
+      <div class="block" data-reveal>
+        <hr class="block__rule" aria-hidden="true" />
+        <p class="block__label">Reserve Tonight</p>
+        <h2 class="block__heading">
+          Your Drive<br>
+          Awaits <strong>You</strong>
+        </h2>
+        <p class="block__body">
+          The most extraordinary vehicles in the world.
+          Available to you, tonight.
+        </p>
+        <a href="#" class="block__cta">Make a Reservation <span>→</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── CDN Libraries ────────────────────────────────── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="main.js"></script>
+
+</body>
+</html>

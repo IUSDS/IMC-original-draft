@@ -1,26 +1,209 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Tailwind v4 tokens (no tailwind.config.js needed) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Core colors */
+  --color-brand-blue: #0e2c4e;
+  --color-brand-white: #ffffff;
+
+  /* Extra blues used inside gradients */
+  --color-brand-blue-900: #0d2b4d;
+  --color-brand-blue-700: #344c68;
+  --color-brand-blue-600: #54677d;
+  --color-brand-gray-100: #d9d9d9;
+
+  /* Gold stops */
+  --color-brand-gold-1: #edc967;
+  --color-brand-gold-2: #d2ac47;
+  --color-brand-gold-3: #f7ef8a;
+  --color-brand-gold-4: #ae8625;
+
+  /* Fonts */
+  --font-sans: var(--font-sansation);
+
+  /* Fleet section */
+  --color-fleet-accent: #CE3820;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer utilities {
+  .font-bellefair {
+    font-family: var(--font-bellefair), system-ui, sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Reusable gradients used across the site */
+:root {
+  --grad-brand-gold: linear-gradient(
+    90deg,
+    #edc967 0%,
+    #d2ac47 38%,
+    #f7ef8a 67%,
+    #ae8625 100%
+  );
+
+  /* Blue gradient (used site-wide).
+     If your Figma looks slightly different, ONLY adjust stop positions later—keep the same token name. */
+  --grad-brand-blue: linear-gradient(
+    270deg,
+    #54677d 10%,
+    #344c68 60%,
+    #0d2b4d 100%
+  );
+}
+
+@layer utilities {
+  .bg-brand-gold-gradient { background-image: var(--grad-brand-gold); }
+  .bg-brand-blue-gradient { background-image: var(--grad-brand-blue); }
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: #0e2c4e;
+    font-family: var(--font-sansation), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+    overflow-x: hidden;
+  }
+}
+
+/* ─── Homepage hero tokens ──────────────────────────────────────────────────── */
+:root {
+  /* Pearl/silver radial background for the homepage hero */
+  --grad-hero-bg: radial-gradient(
+    ellipse 140% 90% at 50% 20%,
+    #ffffff 0%,
+    #f2f4f7 40%,
+    #e4e8ee 80%,
+    #d8dce4 100%
+  );
+
+  /* Deep-navy → steel heading gradient — uses only existing token stops */
+  --grad-hero-heading: linear-gradient(
+    92deg,
+    #0d2b4d 0%,
+    #0e2c4e 65%,
+    #ffffff 100%
+  );
+}
+
+@layer utilities {
+  .bg-hero-gradient-light {
+    background-image: var(--grad-hero-bg);
+  }
+
+  /* Clip-painted text gradient for the hero H1 */
+  .text-grad-hero-heading {
+    background-image: var(--grad-hero-heading);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+/* ─── Hero entry animations ─────────────────────────────────────────────────── */
+
+/* H1: letters drift in from below and settle to final tracking */
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    letter-spacing: 0.16em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.06em;
+  }
+}
+
+/* Supporting copy / city strip / mobile CTA: simple fade-up */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .animate-hero-reveal {
+    animation: hero-reveal 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* subtitle — slight delay */
+  .animate-hero-reveal-delay {
+    animation: hero-fade-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+  }
+  /* city strip */
+  .animate-hero-reveal-delay2 {
+    animation: hero-fade-up 1s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
+  }
+  /* mobile CTA */
+  .animate-hero-reveal-delay3 {
+    animation: hero-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
+  }
+}
+
+/* Honour reduced-motion preference — skip all hero animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-reveal,
+  .animate-hero-reveal-delay,
+  .animate-hero-reveal-delay2,
+  .animate-hero-reveal-delay3 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    letter-spacing: inherit !important;
+  }
+}
+
+/* ─── About Us section overlay tokens ──────────────────────────────────────── */
+:root {
+  /* Light silver → transparent: frames the heading zone */
+  --grad-about-top: linear-gradient(
+    to bottom,
+    #e2e2e2 0%,
+    rgba(226, 226, 226, 0.65) 42%,
+    transparent 100%
+  );
+
+  /* Transparent → near-black: readability band for the description */
+  --grad-about-bottom: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.58) 48%,
+    rgba(0, 0, 0, 0.90) 100%
+  );
+}
+
+@layer utilities {
+  .bg-about-top-fade    { background-image: var(--grad-about-top); }
+  .bg-about-bottom-fade { background-image: var(--grad-about-bottom); }
+}
+
+/* ─── Fleet section tokens ─────────────────────────────────────────────────── */
+:root {
+  --grad-fleet-showcase: linear-gradient(180deg, #ffffff 0%, #d9d9d9 100%);
+}
+
+@layer utilities {
+  .bg-fleet-showcase { background-image: var(--grad-fleet-showcase); }
+
+  /* Why Choose Us — card elevation */
+  .shadow-card-premium {
+    box-shadow:
+      0 2px 16px rgba(14, 44, 78, 0.07),
+      0 1px 4px  rgba(14, 44, 78, 0.04);
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
 }

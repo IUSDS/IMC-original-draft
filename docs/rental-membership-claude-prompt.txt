@@ -1,0 +1,435 @@
+PROMPT 1 — SECTION PLAN / ARCHITECTURE PASS
+
+You are working inside an existing Next.js App Router frontend.
+Your job in this pass is to ANALYZE the design and CREATE THE SECTION PLAN ONLY.
+Do not write code yet.
+
+Project context:
+- Framework: Next.js App Router
+- Language: JSX only, no TypeScript
+- Styling: Tailwind v4 via src/app/globals.css
+- Performance: Lighthouse-first, minimal client JS, stable layout, no CLS
+- No new npm packages
+- No animation libraries
+- Use next/image for major images
+- Only the hero image may use priority
+- Server Components by default
+- Only the smallest interactive pieces may use "use client"
+- ESLint must pass
+
+Page Design:
+- @docs/figma/
+
+Page to build:
+- Requested by me: @src/app/(site)/rental-membership/page.jsx
+
+Section location requirement:
+- Requested by me: @src/components/sections/rental-membership/
+- But before creating anything, inspect the repo and confirm whether the project already uses the camelCase convention instead, such as:
+  - @src/components/sections/rentalMembership/
+- If the repo already uses src/components/sections/rentalMembership/, DO NOT create a conflicting kebab-case duplicate.
+- Reuse the established convention and keep imports consistent.
+
+Files and references available:
+- Current project rules are documented in @claude.md
+- File tree is available in @filestructure.txt
+- The attached design image is the primary visual source of truth for this page
+- Existing page hero asset appears to exist under public/images/rental-membership/hero.webp
+
+Source of truth:
+- The attached design image is the primary visual source of truth.
+- Match the layout, hierarchy, spacing, line treatments, alternation of backgrounds, and visual rhythm as closely as possible.
+- Build for full responsiveness.
+
+Design goals from me:
+- Break the page section-by-section
+- Aim for near pixel-accurate Figma-to-code conversion
+- Maintain consistent typography sizing with the global system
+- Use existing Navbar and Footer patterns from the project
+- Keep the page premium, minimal, clean, and high-performance
+- Really study the repeated design language across the membership tiers
+- Really focus on the recurring line motifs, underline treatments, include-list framing, and benefit strips
+- Even though the three membership tiers share the same visual language, I do NOT want them merged into one generic reusable tier component
+- Each tier must be crafted individually as its own section/component, while preserving shared design consistency
+
+Very important design observation:
+- This page repeats the same design grammar multiple times with inverse color themes
+- Claude must detect and preserve that system, not improvise inconsistent one-off sections
+- The following visual motifs repeat and should be intentionally planned and manually carried across sections:
+  1. Split image/text membership blocks
+  2. Thin gold underline under tier headings
+  3. "Includes" list with a vertical gold rule / framing line on the left
+  4. Rounded horizontal info pills for the feature items
+  5. Benefits strip rows with evenly divided columns and subtle separators
+  6. Alternation between deep blue theme and light theme while preserving the same structural logic
+  7. Wide clean whitespace between tier sections so the rhythm feels editorial and premium
+
+Expected page sections you should verify and refine:
+1. Intro summary section with centered paragraph and CTA
+2. Membership tiers heading / introduction wrapper
+3. Gold Membership section
+4. Diamond Membership section
+5. Black Membership section
+6. Why Rental Membership split section
+7. Bottom CTA / inquiry band
+
+Architecture guidance:
+- Gold, Diamond, and Black may share the same design language, but they must NOT be collapsed into one reusable tier component
+- I want individual section files for each tier so that each section can be crafted and adjusted independently
+- You may still reuse tiny primitives only if absolutely necessary for cleanliness, but the main tier layouts themselves must remain separate
+- A good section plan is:
+  - IntroSection
+  - MembershipTiersIntroSection
+  - GoldMembershipSection
+  - DiamondMembershipSection
+  - BlackMembershipSection
+  - WhyRentalMembershipSection
+  - JoinRentalMembershipSection
+
+Important asset rule:
+- Do not invent broken imports for missing images.
+- If non-hero images for the three tier visuals and the “Why Rental Membership” section are not actually present in the repo, propose a safe fallback strategy so the build will not break.
+- Prefer a clear TODO-ready image map or temporary repeated-safe assets over fake file paths.
+- If the screenshot shows multiple unique car images but the repo currently only has hero.webp for this page, the page must still ship cleanly without broken imports.
+
+Exact visible copy to preserve where clearly readable:
+- CTA: CONTACT US
+- Section heading: MEMBERSHIP TIERS
+- Tier heading: Gold Membership
+- Tier heading: Diamond Membership
+- Tier heading: Black Membership
+- Label: Includes
+- Label: Benefits
+- Section heading: Why Rental Membership?
+- Bottom heading: Ready To Join?
+- Bottom CTA: CONTACT US
+
+Visible intro copy to preserve as closely as possible:
+- The Indian Motor Club Rental Membership is for those who want a world-class garage without the complexities of ownership. Get priority access to a well-maintained fleet across India’s major hubs for high-performance weekend drives and refined city commutes. Enjoy premier vehicle access, priority reservations, and a service model tailored to your lifestyle.
+
+Tier descriptions visible in the design:
+- Gold Membership: Designed for active drivers who require enhanced access and priority service.
+- Diamond Membership: Designed for active drivers who require enhanced access and priority service.
+- Black Membership: Our most exclusive tier for members who demand maximum flexibility, prestige, and access.
+
+Gold Membership includes items visible in the design:
+- Usage: Up to 35 vehicle reservations per year.
+- Designated Drivers: Member plus Spouses.
+- Annual Limit: 5,250 miles.
+- Logistics: Complimentary delivery and pickup within city limits.
+
+Gold Membership benefits visible in the design:
+- Includes All Gold Tier Benefits
+- Priority Booking On High Demand Assets
+- White Glove Concierge Scheduling
+- No Fuel Charges
+- Eligible For Tax Deduction
+- Invitations To Private Member-Only Experiences
+
+Diamond Membership includes items visible in the design:
+- Usage: Up to 70 vehicle reservations per year.
+- Designated Drivers: Two designated drivers plus Spouses.
+- Annual Limit: 10,500 miles.
+- Logistics: Priority delivery across our national network.
+
+Diamond Membership benefits visible in the design:
+- Includes all Gold tier benefits
+- Priority booking on high-demand assets
+- White-glove concierge scheduling
+- Expedited check-in/check-out
+
+Black Membership includes items visible in the design:
+- Usage: Up to 100 vehicle reservations per year.
+- Designated Drivers: Three designated drivers plus Spouses.
+- Annual Limit: 15,000 miles.
+- Logistics: Premium Indian Motor Club merchandise and nationwide logistics support.
+
+Black Membership benefits visible in the design:
+- All Diamond tier benefits
+- First-priority reservations
+- Invitations to ultra-private events and international automotive showcases.
+
+Why Rental Membership copy visible in the design:
+- A Rental Membership allows you to enjoy the thrill of the world’s finest automobiles without the burdens of ownership. By replacing maintenance, insurance, and depreciation with a single annual investment, you can focus entirely on the joy of driving.
+
+Bottom CTA copy visible in the design:
+- Start your journey with the Rental Membership that matches your pace. Complete the inquiry form below to begin your application and gain priority access to the finest luxury car rentals in India.
+
+For any smaller copy that is not fully legible:
+- Use the attached design image as reference
+- Preserve the premium tone and visible wording as closely as possible
+- Do not invent unrelated marketing language
+- Keep all supplementary copy concise and editorial
+
+Critical layout/styling instructions for the plan:
+- Identify where the image sits left and the content sits right on dark sections
+- Identify where the image sits left and the content sits right on light sections
+- Detect how the alternating backgrounds invert the styling of the list pills and benefit strips
+- Detect how the benefits rows change column count between tiers
+- Detect spacing consistency between title, underline, description, includes block, and benefits block
+- Detect how far the image block visually intrudes into the section compared to the text block
+- Detect whether the benefits strips should span full container width or bleed wider on desktop
+- Pay attention to border lines and separators; they are a major part of the aesthetic
+- Even though patterns repeat, do not recommend merging the three membership tiers into one common layout component
+
+Your output in this pass must be in this exact structure:
+1) Section breakdown in order
+2) Exact file list you plan to create or modify
+3) For each section:
+   - purpose
+   - responsive layout behavior
+   - image strategy
+   - whether it is server or client
+   - notes on CLS prevention
+4) Any repo/path consistency issues you detected
+5) Any repeated design-system patterns that must be manually preserved across separate sections
+6) Any missing asset risks you detected
+7) A final recommended implementation order
+
+Do not write code in this pass.
+Wait for my approval after the plan.
+
+
+PROMPT 2 — START CODING THE PAGE
+
+You already analyzed the design. Now start coding the Rental Membership page.
+
+You must follow these non-negotiables exactly:
+- JSX only, no TypeScript
+- Tailwind v4 through @src/app/globals.css only
+- Do not introduce tailwind.config.js
+- ESLint must pass
+- No new npm packages
+- No animation libraries
+- Server Components by default
+- Use "use client" only if absolutely necessary
+- Use next/image for images
+- Prevent CLS everywhere with stable wrappers and explicit sizing/aspect ratios
+- Do not rewrite unrelated existing code
+
+Page route rule:
+- Requested by me: @src/app/(site)/rental-membership/page.jsx
+- First inspect the repo and reuse that exact route if it already exists.
+- Do not create any competing alternate path.
+
+Section folder rule:
+- Requested by me: @src/components/sections/rental-membership/
+- But first inspect the repo.
+- If the repo already uses @src/components/sections/rentalMembership/, then reuse that actual folder and do NOT create a competing kebab-case duplicate.
+- Keep the imports consistent with the established convention.
+
+Use the attached Rental Membership design as the visual source of truth.
+Aim for the closest possible Figma match while still using the project’s existing design system and performance rules.
+
+Visual/style instructions:
+- Premium luxury automotive feel
+- Strong editorial structure
+- Clean alternation between white and deep blue membership blocks
+- Crisp headings with disciplined spacing
+- Thin golden underline accents beneath tier titles
+- Repeated fine divider lines and framed list treatments are essential to the look
+- Rounded info pills must feel consistent across tiers
+- Benefits strips must feel architectural, not generic cards
+- Preserve the calm, premium whitespace rhythm between major content zones
+- The page should feel polished, expensive, and structurally precise
+
+Mobile Important Instruction:
+- For membership tier section - Gold, Black, Diamond in the mobile devices. The Heading comes first, image 2nd and then the rest of the content
+- For WhyRentalMembershipSection also, the heading come first, image 2nd and the text 3rd
+
+Typography/system instructions:
+- Use the global tokens/utilities already defined in globals.css
+- Do not scatter random hex codes across components
+- Keep heading sizes consistent with project rules
+- Keep paragraph sizes consistent with project rules
+- Use Sansation as default
+- Use Genos only if the page clearly needs it and only via font-bellefair
+
+Critical architecture instruction:
+- Do NOT build Gold, Diamond, and Black as one reusable shared tier component
+- I want the membership tiers crafted individually in separate files
+- Each membership tier must have its own dedicated section/component so I can refine them independently later
+- The sections should still visually follow the same design language, but the code structure must remain separate
+- Tiny shared helpers are acceptable only if truly minimal, but the main tier layouts themselves must not be abstracted into one common component
+
+Preferred file structure direction:
+- src/app/(site)/rental-membership/page.jsx
+- src/components/sections/rentalMembership/IntroSection.jsx
+- src/components/sections/rentalMembership/MembershipTiersIntroSection.jsx
+- src/components/sections/rentalMembership/GoldMembershipSection.jsx
+- src/components/sections/rentalMembership/DiamondMembershipSection.jsx
+- src/components/sections/rentalMembership/BlackMembershipSection.jsx
+- src/components/sections/rentalMembership/WhyRentalMembershipSection.jsx
+- src/components/sections/rentalMembership/JoinRentalMembershipSection.jsx
+
+Layout instructions by section:
+
+1. Intro summary section
+- White background
+- Center the paragraph in a refined narrow content width
+- Center the CTA beneath it
+- Keep the spacing premium and calm
+- Do not over-design this area
+
+Use this intro copy:
+The Indian Motor Club Rental Membership is for those who want a world-class garage without the complexities of ownership. Get priority access to a well-maintained fleet across India’s major hubs for high-performance weekend drives and refined city commutes. Enjoy premier vehicle access, priority reservations, and a service model tailored to your lifestyle.
+
+CTA:
+CONTACT US
+
+2. Membership tiers heading wrapper
+- Center the heading above the first tier
+- Keep strong separation between the intro section and the first tier block
+- This heading should establish the repeated showcase that follows
+
+Heading:
+MEMBERSHIP TIERS
+
+3. Gold Membership section
+- This must be its own dedicated component file
+- Dark blue themed section
+- Large image on the left
+- Content on the right
+- Tier title with thin gold underline beneath it
+- Short description below the title
+- “Includes” label followed by a left vertical gold framing lines attached in the png again, this flowchart lines are very cruicial for the design, they also repeat themselves in other sections but with appropriate color. 
+- Four rounded feature pills aligned in a clean stacked layout
+- “Benefits” label centered beneath the includes area
+- Two benefits strip rows beneath, each row divided into equal columns with subtle separators
+- Maintain the same premium spacing as the mockup
+
+Use this title:
+Gold Membership
+
+Use this description:
+Designed for active drivers who require enhanced access and priority service.
+
+Includes:
+- Usage: Up to 35 vehicle reservations per year.
+- Designated Drivers: Member plus Spouses.
+- Annual Limit: 5,250 miles.
+- Logistics: Complimentary delivery and pickup within city limits.
+
+Benefits:
+- Includes All Gold Tier Benefits
+- Priority Booking On High Demand Assets
+- White Glove Concierge Scheduling
+- No Fuel Charges
+- Eligible For Tax Deduction
+- Invitations To Private Member-Only Experiences
+
+4. Diamond Membership section
+- This must be its own dedicated component file
+- Light themed section
+- Preserve the same visual grammar as Gold, but handcraft it separately
+- Image on the left, content on the right
+- Title + gold underline
+- Description
+- Includes framed list with dark pills
+- Benefits strip beneath with evenly divided columns
+- Keep the spacing, list widths, line treatments, and alignment consistent with the Gold section
+- This section should feel like the same design family, but coded independently
+
+Use this title:
+Diamond Membership
+
+Use this description:
+Designed for active drivers who require enhanced access and priority service.
+
+Includes:
+- Usage: Up to 70 vehicle reservations per year.
+- Designated Drivers: Two designated drivers plus Spouses.
+- Annual Limit: 10,500 miles.
+- Logistics: Priority delivery across our national network.
+
+Benefits:
+- Includes all Gold tier benefits
+- Priority booking on high-demand assets
+- White-glove concierge scheduling
+- Expedited check-in/check-out
+
+5. Black Membership section
+- This must be its own dedicated component file
+- Dark blue themed section again
+- Preserve the same tier grammar again, but handcraft it separately
+- Image left, content right
+- Title + gold underline
+- Description
+- Includes framed list with light pills
+- Benefits strip beneath with equal divisions
+- This should feel like the final, most premium evolution of the same system
+
+Use this title:
+Black Membership
+
+Use this description:
+Our most exclusive tier for members who demand maximum flexibility, prestige, and access.
+
+Includes:
+- Usage: Up to 100 vehicle reservations per year.
+- Designated Drivers: Three designated drivers plus Spouses.
+- Annual Limit: 15,000 miles.
+- Logistics: Premium Indian Motor Club merchandise and nationwide logistics support.
+
+Benefits:
+- All Diamond tier benefits
+- First-priority reservations
+- Invitations to ultra-private events and international automotive showcases.
+
+6. Why Rental Membership section
+- White background
+- Two-column layout
+- Left side: heading and paragraph
+- Right side: image
+- Keep the image width strong, premium, and aligned to the section rhythm
+- Maintain very clean spacing
+- This section should act as a calm explanatory bridge into the final CTA
+
+Heading:
+Why Rental Membership?
+
+Body copy:
+A Rental Membership allows you to enjoy the thrill of the world’s finest automobiles without the burdens of ownership. By replacing maintenance, insurance, and depreciation with a single annual investment, you can focus entirely on the joy of driving.
+
+7. Bottom CTA / join section
+- Deep blue background card or band with generous radius if the design supports it
+- Center the heading, paragraph, and CTA
+- Keep it premium and simple
+- Do not overcrowd the section
+- Match the proportions shown in the design
+
+Heading:
+Ready To Join?
+
+Body copy:
+Start your journey with the Rental Membership that matches your pace. Complete the inquiry form below to begin your application and gain priority access to the finest luxury car rentals in India.
+
+CTA:
+CONTACT US
+
+Critical execution instructions:
+- Preserve the repeated line language from the design
+- Preserve the recurring visual distance between image block and content block
+- Preserve the repeated relation between title, underline, description, includes, and benefits
+- Make the benefits strips feel sharp and evenly structured
+- Make the section transitions feel intentional and premium
+- Even though the sections repeat in style, do not refactor them into one shared membership tier component
+- Mobile must remain elegant:
+  - stack images and text cleanly
+  - keep the title/underline relationship intact
+  - keep the includes pills readable
+  - convert benefits strips into well-spaced stacked rows or a responsive grid without losing the original design language
+- Do not let the layout collapse into generic cards on mobile
+
+Asset handling rule:
+- If the repo only contains @public/images/rental-membership/hero.webp and does not yet include the tier images / why-membership image, do not invent broken imports.
+- Use a safe temporary image strategy that keeps the page buildable.
+- Prefer a clearly labeled TODO-ready image map or repeated-safe fallback assets.
+- Mention any remaining image placeholders at the very end.
+
+Your output format must be exactly:
+1) List files changed
+2) Full paste-ready contents for every changed file
+3) A very short note at the end listing any asset placeholders still needed
+
+Start coding now.

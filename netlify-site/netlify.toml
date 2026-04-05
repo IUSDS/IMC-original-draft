@@ -1,0 +1,31 @@
+# ── Netlify configuration ─────────────────────────────────────────
+# Deploy the root of this folder as the published site.
+
+[build]
+  publish = "."
+
+# ── Cache headers ─────────────────────────────────────────────────
+# Immutable assets (fingerprinted at build-time or rarely change)
+
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Content-Type  = "video/mp4"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options        = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"

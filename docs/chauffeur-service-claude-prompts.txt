@@ -1,0 +1,285 @@
+PROMPT 1 — SECTION PLAN / ARCHITECTURE PASS
+
+You are working inside an existing Next.js App Router frontend.
+Your job in this pass is to ANALYZE the design and CREATE THE SECTION PLAN ONLY.
+Do not write code yet.
+
+Project context:
+- Framework: Next.js App Router
+- Language: JSX only, no TypeScript
+- Styling: Tailwind v4 via src/app/globals.css
+- Performance: Lighthouse-first, minimal client JS, stable layout, no CLS
+- Use next/image for images
+- Server Components by default
+- Only the smallest interactive pieces may use "use client"
+- ESLint must pass
+
+Page to build:
+- Requested by me: src/app/(site)/chauffeur-services/page.jsx
+
+Section location requirement:
+- Requested by me: src/components/sections/chauffeur-services/
+- But before creating anything, inspect the repo and confirm whether the project already uses the singular convention instead, such as:
+  - src/app/(site)/chauffeur-service/page.jsx
+  - src/components/sections/chauffeur-service/
+- If the repo already uses the singular convention, DO NOT create a conflicting plural duplicate.
+- Reuse the established convention and keep imports consistent.
+
+Files and references available:
+- Current project rules are documented in claude.md
+- File tree is available in filestructure.txt
+- Design source image is available at docs/figma/Chauffeur Service Page.png
+- Existing page hero asset appears to exist under public/images/chauffeur-service/hero.webp
+
+Source of truth:
+- The attached design image is the primary visual source of truth.
+- Match the layout, hierarchy, spacing, and tone as closely as possible.
+- Build for full responsiveness.
+
+Design goals from me:
+- Break the page section-by-section
+- Aim for near pixel-accurate Figma-to-code conversion
+- Maintain consistent typography sizing with the global system
+- Use existing Navbar and Footer patterns from the project
+- Keep the page premium, minimal, clean, and high-performance
+
+Expected page sections you should verify and refine:
+1. Intro lifestyle section with centered heading, paragraph, and CTA
+2. Why choose our chauffeur services section with dark blue background, left heading, right paragraph, and four horizontal translucent feature bars over a subtle automotive image treatment
+3. Perfect for every occasion section with heading, short intro, and a 2-row visual use-case collage with overlaid captions
+4. A higher standard of service section with centered heading and three horizontal service rows, each using a small image on the left and paired text blocks across the row
+5. Blue conversion section with premium lead-in copy, three booking step cards, connecting arrows, and a centered BOOK NOW button
+
+Important asset rule:
+- Do not invent broken imports for missing images.
+- If any non-hero image asset is not actually present in the repo, propose a safe fallback strategy in your plan so the build will not break.
+- Prefer a clear TODO-ready image map or temporary placeholders over fake file paths.
+- If the design needs multiple collage images but the repo currently only has the hero image, plan the page so it can ship cleanly with placeholders or repeated safe assets until final images are added.
+
+Exact visible copy to preserve where clearly readable:
+- Intro heading: TRAVEL THAT REFLECTS YOUR LIFESTYLE
+- Intro CTA: CONTACT US
+- Section heading: WHY CHOOSE OUR CHAUFFEUR SERVICES
+- Section heading: PERFECT FOR EVERY OCCASION
+- Section heading: A HIGHER STANDARD OF SERVICE
+- Conversion heading: READY TO UPGRADE YOUR TRAVEL WITH OUR PROFESSIONAL CHAUFFEURS?
+- Mini heading above steps: BOOKING IS EFFORTLESS
+- Button: BOOK NOW
+
+Use-case labels visible in the collage:
+- Corporate & Executive Travel
+- Airport Transfers And FBO Pickups
+- Weddings, Galas, And Luxury Events
+- Evenings Out, Concerts Or Private Outings
+- Sightseeing And Tailored Itineraries
+
+Higher-standard row titles visible in the design:
+- DISCREET & REFINED
+- STRESS-FREE TRAVEL
+- UNMATCHED RELIABILITY
+
+Booking step card titles visible in the design:
+- REQUEST ONLINE
+- SELECT YOUR VEHICLE
+- SET YOUR SCHEDULE
+
+For the smaller body copy, row descriptions, feature-bar descriptions, and card descriptions:
+- Use the attached design image as reference
+- Preserve the tone and wording as closely as possible
+- If a word in the image is not fully legible, keep the copy premium, concise, and consistent with the visible wording rather than inventing unrelated content
+
+Your output in this pass must be in this exact structure:
+1) Section breakdown in order
+2) Exact file list you plan to create or modify
+3) For each section:
+   - purpose
+   - responsive layout behavior
+   - image strategy
+   - whether it is server or client
+   - notes on CLS prevention
+4) Any repo/path consistency issues you detected
+5) Any missing asset risks you detected
+6) A final recommended implementation order
+
+Do not write code in this pass.
+Wait for my approval after the plan.
+
+
+PROMPT 2 — START CODING THE PAGE
+
+You already analyzed the design. Now start coding the Chauffeur Services page.
+
+You must follow these non-negotiables exactly:
+- JSX only, no TypeScript
+- Tailwind v4 through src/app/globals.css only
+- Do not introduce tailwind.config.js
+- ESLint must pass
+- Server Components by default
+- Use "use client" only if absolutely necessary
+- Use next/image for images
+- Prevent CLS everywhere with stable wrappers and explicit sizing/aspect ratios
+- Do not rewrite unrelated existing code
+
+Page route rule:
+- I requested: src/app/(site)/chauffeur-service/page.jsx
+- But first inspect the repo.
+- If the repo already uses src/app/(site)/chauffeur-service/page.jsx, then reuse that actual route and do NOT create a competing plural version.
+
+Section folder rule:
+- I requested: src/components/sections/chauffeur-services/
+- But first inspect the repo.
+- If the repo already uses src/components/sections/chauffeur-service/, then reuse that actual folder and do NOT create a competing plural version.
+
+Use the attached design at docs/figma/Chauffeur Service Page.png as the visual source of truth.
+Aim for the closest possible Figma match while still using the project’s existing design system and performance rules.
+
+Visual/style instructions:
+- Premium luxury automotive feel
+- Clean alternation between white and deep blue sections
+- Crisp uppercase headings
+- Cinematic hero composition
+- Refined glassy / translucent layering where visible in the design
+- Elegant, low-noise spacing
+- Accurate desktop composition
+- Fully responsive mobile stacking without awkward overlaps
+- The page should feel premium, polished, and high-trust
+
+Typography/system instructions:
+- Use the global tokens/utilities already defined in globals.css
+- Do not scatter random hex codes across the components
+- Keep heading sizes consistent with project rules
+- Keep paragraph sizes consistent with project rules
+- Use Sansation as default
+- Use Genos only if the page clearly needs it and only via font-bellefair
+
+Layout instructions by section:
+
+
+1. Intro lifestyle section
+- Centered heading, paragraph, and CTA button
+- Strong whitespace above and below
+- Keep the text width refined and premium, not too wide
+- Match the alignment and quiet luxury feel of the design
+
+Use this heading:
+TRAVEL THAT REFLECTS YOUR LIFESTYLE
+
+Use this body copy:
+At Indian Motor Club, we provide a refined transportation experience that matches the quality of your life. Our professional chauffeurs ensure you arrive on time and in exceptional corporate comfort, private functions, or evening out.
+
+Use this CTA:
+CONTACT US
+
+2. Why choose our chauffeur services section
+- Deep blue background
+- Left side: large heading
+- Right side: supporting paragraph
+- Behind the section, use a very subtle automotive image treatment / layered visual so the section does not feel flat
+- Below the intro row, build four horizontal translucent feature bars with balanced spacing and premium contrast
+- Include a fine vertical divider or framing treatment to echo the design, keep it brand golden
+- The vertical divider should feel like it is connecting to each transluscent bar perfectly
+- Keep the whole section calm, structured, and elegant
+
+Use this heading:
+WHY CHOOSE OUR
+CHAUFFEUR SERVICES
+
+Use this supporting paragraph:
+We offer curated membership levels designed to suit varying lifestyles. Whether you are primarily interested in access to exotic or premium assets and professionally managed movement solutions, our membership tiers are designed to cater to your specific needs.
+
+Use these feature bars:
+1. Professional Drivers: VIP-trained chauffeurs who prioritize discretion and punctuality.
+2. Total Integration: Use our chauffeurs with any vehicle from our luxury and exotic fleet for a seamless experience.
+3. Complete Privacy: Travel in a quiet, sophisticated environment designed for your comfort.
+4. End-to-End Service: From the initial greeting to your final destination, we handle every detail of the journey.
+
+Use this bottom supporting line if it fits the layout cleanly:
+From the moment your chauffeur greets you to the minute you are delivered safely to your destination, every detail is handled with professionalism and refined service.
+
+3. Perfect for every occasion section
+- White background with centered heading and short intro
+- Below it, create a premium responsive use-case collage
+- On desktop, match the multi-card mosaic feel from the design
+- On mobile, stack into a clean 1-column or 2-column rhythm without broken aspect ratios
+- Each card should use next/image, stable aspect ratios, and a subtle dark overlay for text readability
+- Captions should sit on the image near the bottom-left like the mockup
+
+Use this heading:
+PERFECT FOR EVERY OCCASION
+
+Use this intro line:
+Our chauffeur services are ideal for:
+
+Use these image-card labels:
+- Corporate & Executive Travel
+- Airport Transfers And FBO Pickups
+- Weddings, Galas, And Luxury Events
+- Evenings Out, Concerts Or Private Outings
+- Sightseeing And Tailored Itineraries
+
+4. A higher standard of service section
+- White background with centered heading
+- Build three horizontal rows separated by clean dividing lines
+- Each row should contain:
+  - a small image on the far left
+  - a bold central title
+  - a supporting description block on the right
+- The section should feel editorial, clean, and premium
+- Do not make it look like generic cards; it should feel more like luxury service highlights in structured rows
+
+Use this heading:
+A HIGHER STANDARD OF SERVICE
+
+Use these rows:
+1. Title: DISCREET & REFINED
+   Description: Professionalism from start to finish.
+
+2. Title: STRESS-FREE TRAVEL
+   Description: We handle the traffic, navigation, and parking.
+
+3. Title: UNMATCHED RELIABILITY
+   Description: A commitment to being on time, every time.
+
+5. Blue conversion / booking steps section
+- Deep blue background
+- Start with a short premium statement centered near the top
+- Then a larger conversion headline
+- Then a small label line above the cards: BOOKING IS EFFORTLESS
+- Then three booking step cards laid out horizontally on desktop and stacked on mobile
+- Put subtle arrow separators between cards on desktop if it improves the match
+- Each card should have an icon area, short title, and small description
+- Under the cards, place a centered BOOK NOW button
+- Preserve the spacious premium feel of the design
+- The white curved separator leading into the footer recreate that transition at the bottom of this section in a lightweight, responsive way
+
+Use this upper statement:
+Our Chauffeur Services Go Beyond Driving
+We Focus On Making Your Journey As Smooth As The Cars We Manage.
+
+Use this conversion heading:
+READY TO UPGRADE YOUR TRAVEL WITH OUR
+PROFESSIONAL CHAUFFEURS?
+
+Use this mini heading:
+BOOKING IS EFFORTLESS
+
+Use these step cards:
+1. REQUEST ONLINE
+   Both through our portal or contact our concierge.
+
+2. SELECT YOUR VEHICLE
+   Choose the right car from our refined fleet.
+
+3. SET YOUR SCHEDULE
+   Available for hourly, full-day, or multi-day bookings.
+
+CTA:
+BOOK NOW
+
+
+Your output format must be exactly:
+1) List files changed
+2) Full paste-ready contents for every changed file
+3) A very short note at the end listing any asset placeholders still needed
+
+Start coding now.

@@ -1,0 +1,195 @@
+PROMPT 1 — SECTION PLAN / ARCHITECTURE PASS
+
+You are working inside an existing Next.js App Router frontend.
+Your job in this pass is to ANALYZE the design and CREATE THE SECTION PLAN ONLY.
+Do not write code yet.
+
+Project context:
+- Framework: Next.js App Router
+- Language: JSX only, no TypeScript
+- Styling: Tailwind v4 via src/app/globals.css
+- Performance: Lighthouse-first, minimal client JS, stable layout, no CLS
+- No new npm packages
+- No animation libraries
+- Use next/image for major images
+- Only the hero image may use priority
+- Server Components by default
+- Only the smallest interactive pieces may use "use client"
+- ESLint must pass
+
+Page to build:
+- Route: src/app/(site)/vehicle-consignment-program/page.jsx
+
+Section location requirement:
+- Preferred section folder for this page: src/components/sections/vehicle-consignment-program/
+- But before creating anything, inspect the repo and confirm whether there is already an existing page-specific folder such as src/components/sections/vehicleConsignment/. If an existing convention/path already exists, DO NOT create a conflicting duplicate folder. Reuse the established convention and keep imports consistent.
+
+Files and references available:
+- Current project rules are documented in claude.md
+- File tree is available in filestructure.txt
+- Design source image is available at docs/figma/Vehicle Consignment Program.png
+- Existing page hero asset appears to exist under public/images/vehicle-consignment-program/hero.webp
+
+Source of truth:
+- The attached design image is the primary visual source of truth.
+- Match the layout, hierarchy, spacing, and tone as closely as possible.
+- Build for full responsiveness.
+
+Design goals from me:
+- Break the page section-by-section
+- Aim for near pixel-accurate Figma-to-code conversion
+- Maintain consistent typography sizing with the global system
+- Use existing Navbar and Footer patterns from the project
+- Keep the page premium, minimal, clean, and high-performance
+
+Expected page sections you should verify and refine:
+1. Hero section with full-bleed image, navbar overlay, centered headline
+2. Intro / earning asset section with left text and right overlapping vehicle collage
+3. Full-service consignment benefits section with dark blue background, intro blurb, and numbered benefit list
+4. “How does it work?” process section with four steps
+5. Owner responsibilities / entry requirements section with overlapping collage on the left and bullet list on the right
+6. Bottom documentation callout bar
+
+Important asset rule:
+- Do not invent broken imports for missing images.
+- If a non-hero image asset is not actually present in the repo, propose a safe fallback strategy in your plan so the build will not break.
+- Prefer a clear TODO-ready image map or temporary placeholders over fake file paths.
+
+Exact visible copy to preserve where clearly readable:
+- Hero heading: VEHICLE CONSIGNMENT PROGRAM
+- Section heading: TURN YOUR LUXURY VEHICLE INTO AN EARNING ASSET
+- CTA: REQUEST A QUOTE
+- Benefits heading: FULL-SERVICE CONSIGNMENT HANDLED FOR YOU
+- Process heading: HOW DOES IT WORK?
+- Requirements heading: OWNER RESPONSIBILITIES AND ENTRY REQUIREMENTS
+- Bottom callout: Required documentation includes valid registration (RC), authorization titles, and recent certified service logs.
+
+For the smaller body copy and step descriptions:
+- Use the attached design image as reference
+- Preserve the tone and wording as closely as possible
+- If a word in the image is not fully legible, keep the copy premium, concise, and consistent with the visible wording rather than inventing unrelated content
+
+Your output in this pass must be in this exact structure:
+1) Section breakdown in order
+2) Exact file list you plan to create or modify
+3) For each section:
+   - purpose
+   - responsive layout behavior
+   - image strategy
+   - whether it is server or client
+   - notes on CLS prevention
+4) Any repo/path consistency issues you detected
+5) Any missing asset risks you detected
+6) A final recommended implementation order
+
+Do not write code in this pass.
+Wait for my approval after the plan.
+
+
+PROMPT 2 — START CODING THE PAGE
+
+You already analyzed the design. Now start coding the Vehicle Consignment Program page.
+
+You must follow these non-negotiables exactly:
+- JSX only, no TypeScript
+- Tailwind v4 through src/app/globals.css only
+- Do not introduce tailwind.config.js
+- ESLint must pass
+- No new npm packages
+- No animation libraries
+- Server Components by default
+- Use "use client" only if absolutely necessary
+- Use next/image for major images
+- Only the hero image gets priority
+- Prevent CLS everywhere with stable wrappers and explicit sizing/aspect ratios
+- Do not rewrite unrelated existing code
+- Minimal diffs only
+
+Page route:
+- src/app/(site)/vehicle-consignment-program/page.jsx
+
+Section folder rule:
+- First inspect the repo.
+- If an existing page-specific folder already exists for this page, reuse it.
+- Otherwise create the new section folder at src/components/sections/vehicle-consignment-program/
+- Do not create duplicate competing folders.
+
+Use the attached design at docs/figma/Vehicle Consignment Program.png as the visual source of truth.
+Aim for the closest possible Figma match while still using the project’s existing design system and performance rules.
+
+Visual/style instructions:
+- Premium automotive luxury feel
+- Clean white and deep blue section alternation
+- Crisp uppercase headings
+- Consistent section spacing
+- Refined overlaps for the image collages
+- Strong but minimal CTA styling
+- Accurate desktop composition
+- Fully responsive mobile stacking without awkward overlaps
+
+Typography/system instructions:
+- Use the global tokens/utilities already defined in globals.css
+- Do not scatter random hex codes across the components
+- Keep heading sizes consistent with project rules
+- Keep paragraph sizes consistent with project rules
+- Use Sansation as default
+- Use Genos only if the page clearly needs it and only via font-bellefair
+
+Layout instructions by section:
+
+1. Intro / earning asset section
+- Two-column desktop layout, stacked on mobile
+- Left side: heading, short accent divider, paragraph, CTA button
+- Right side: overlapping vehicle collage matching the design composition
+- If the collage assets are missing, implement a safe placeholder/fallback strategy that does not break the build
+- Keep the collage elegant and contained, with no overflow bugs on mobile
+- For mobile device, the heading come first the image combo 2nd and then rest of the text content.
+
+2. Full-service consignment benefits section
+- Dark blue background section
+- Left side: large heading
+- Right side: supporting paragraph
+- Below: six numbered benefit lines laid out in two columns with a refined divider structure
+- Match the spacious, premium, low-noise feel of the design
+
+3. How it works section
+- White background with centered heading
+- Four-step layout on desktop
+- Stack cleanly on smaller screens
+- Each step should have a small circular numbered badge/icon area, a step label, title, and short description
+- Keep the section light, minimal, and readable with lots of white space
+
+4. Preserving Your Asset’s Legacy and Value
+- A generic section Full width with 2 parts, text-content on right and image on left
+- keep the image same size as the content
+- For mobile device, the heading come first the image 2nd and then rest of the text content.
+
+5. Owner responsibilities / entry requirements section
+- Dark blue background
+- Left: overlapping vehicle collage
+- Right: heading, short intro, bullet list
+- Use stable image wrappers and clean overlap logic
+- For mobile device, the heading come first the image 2nd and then rest of the text content.
+
+
+6. Bottom documentation callout
+- White section with a centered rounded deep-blue callout bar
+- Small centered text
+- Match the width, radius, and spacing from the design
+
+
+Implementation rules:
+- Reuse existing shared layout pieces where appropriate
+- Keep components modular and page-specific
+- Avoid over-engineering
+- No unnecessary hooks or state
+- No fake data files unless truly needed
+- No broken imports for non-existent assets
+- If any non-hero collage images are missing, implement a safe temporary solution and clearly note it in code comments only where needed
+
+Your output format must be exactly:
+1) List files changed
+2) Full paste-ready contents for every changed file
+3) A very short note at the end listing any asset placeholders still needed
+
+Start coding now.

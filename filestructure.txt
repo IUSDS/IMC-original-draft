@@ -1,0 +1,188 @@
+|-- .claude
+    |-- settings.local.json
+|-- .gitignore
+|-- claude.md
+|-- docs
+    |-- chauffeur-service-claude-prompts.txt
+    |-- figma
+        |-- Chauffeur Service Page.png
+        |-- HomePage.png
+        |-- HomePageMobile.png
+        |-- Rental Membership Page.png
+    |-- rental-membership-claude-prompt.txt
+    |-- vehicle-consignment-claude-prompts.txt
+|-- eslint.config.mjs
+|-- index.html
+|-- jsconfig.json
+|-- main.js
+|-- netlify-site
+    |-- index.html
+    |-- main.js
+    |-- netlify.toml
+    |-- style.css
+    |-- videos
+        |-- hero-mobile.mp4
+        |-- hero.mp4
+|-- next.config.mjs
+|-- package-lock.json
+|-- package.json
+|-- postcss.config.mjs
+|-- public
+    |-- file.svg
+    |-- fleet
+        |-- bentley
+            |-- logo.png
+        |-- bmw
+            |-- logo.png
+        |-- lamborghini
+            |-- aventador-1.webp
+            |-- aventador_LP700_4(1).webp
+            |-- gallardo-1.webp
+            |-- huracan-1.webp
+            |-- logo.png
+        |-- landRover
+            |-- logo.png
+        |-- rollsRoyce
+            |-- logo.png
+    |-- globe.svg
+    |-- icons
+        |-- home
+            |-- delivery.webp
+            |-- fleet.webp
+            |-- membership.webp
+            |-- quality.webp
+            |-- reservations.webp
+            |-- white-glove.webp
+    |-- images
+        |-- chauffeur-service
+            |-- airport.webp
+            |-- chauffeur-bg.webp
+            |-- corporate.webp
+            |-- events.webp
+            |-- hero.webp
+            |-- icon1.webp
+            |-- icon2.webp
+            |-- icon3.webp
+            |-- sightseeing.webp
+            |-- standard1.webp
+            |-- standard2.webp
+            |-- standard3.webp
+            |-- weddings.webp
+        |-- home
+            |-- about.webp
+            |-- aboutMobile.webp
+            |-- home-hero-mobile.webp
+            |-- home-hero.webp
+            |-- tailoredDesktop.webp
+            |-- tailoredMobile.webp
+        |-- motor-club-membership
+            |-- amenities1.webp
+            |-- amenities2.webp
+            |-- amenitiesBG.webp
+            |-- club-2.webp
+            |-- club-3.webp
+            |-- club-vertical.webp
+            |-- exec-membership.webp
+            |-- exp-gallery-1.webp
+            |-- exp-gallery-2.webp
+            |-- exp-gallery-3.webp
+            |-- exp-gallery-4.webp
+            |-- hero.webp
+            |-- left-heading-underline.webp
+            |-- right-heading-underline.webp
+            |-- social-membership.webp
+        |-- rental-membership
+            |-- blackMembership.webp
+            |-- diamondMembership.webp
+            |-- goldMembership.webp
+            |-- hero.webp
+            |-- whyRentalMembership.webp
+        |-- vehicle-consignment-program
+            |-- hero.webp
+    |-- logo.png
+    |-- next.svg
+    |-- vercel.svg
+    |-- videos
+        |-- hero-mobile.mp4
+        |-- hero.mp4
+    |-- window.svg
+|-- README.md
+|-- src
+    |-- app
+        |-- (site)
+            |-- chauffeur-service
+                |-- page.jsx
+            |-- landing
+                |-- landing.css
+                |-- page.jsx
+            |-- layout.jsx
+            |-- motor-club-membership
+                |-- page.jsx
+            |-- page.jsx
+            |-- rental-membership
+                |-- page.jsx
+            |-- vehicle-consignment-program
+                |-- page.jsx
+        |-- favicon.ico
+        |-- globals.css
+        |-- layout.jsx
+    |-- components
+        |-- layout
+            |-- Footer.jsx
+            |-- Navbar.jsx
+        |-- sections
+            |-- chauffeur-service
+                |-- BookingConversionSection.jsx
+                |-- HigherStandardSection.jsx
+                |-- IntroLifestyleSection.jsx
+                |-- PerfectForOccasionSection.jsx
+                |-- WhyChooseSection.jsx
+            |-- home
+                |-- HomeAboutSection.jsx
+                |-- HomeFeaturedFleetInteractive.jsx
+                |-- HomeFeaturedFleetSection.jsx
+                |-- HomeHeroSection.jsx
+                |-- HomeHowItWorksSection.jsx
+                |-- HomeSignatureOfferingsSection.jsx
+                |-- HomeTailoredOccasionSection.jsx
+                |-- HomeWhyChooseUsScroller.jsx
+                |-- HomeWhyChooseUsSection.jsx
+                |-- MobileBookingToggle.jsx
+            |-- motorClubMembership
+                |-- EventsExperiences.jsx
+                |-- EventsTabs.jsx
+                |-- IntroSection.jsx
+                |-- JoinTheClub.jsx
+                |-- MemberAmenities.jsx
+                |-- MembershipTiersDetail.jsx
+                |-- MembershipTiersIntro.jsx
+                |-- MobileEventTabs.jsx
+            |-- rentalMembership
+                |-- BlackMembershipSection.jsx
+                |-- DiamondMembershipSection.jsx
+                |-- GoldMembershipSection.jsx
+                |-- IntroSection.jsx
+                |-- JoinRentalMembershipSection.jsx
+                |-- MembershipTiersIntroSection.jsx
+                |-- WhyRentalMembershipSection.jsx
+            |-- vehicleConsignment
+                |-- AssetLegacySection.jsx
+                |-- DocCalloutBar.jsx
+                |-- EarningAssetSection.jsx
+                |-- FullServiceSection.jsx
+                |-- HowItWorksSection.jsx
+                |-- OwnerRequirementsSection.jsx
+        |-- ui
+            |-- HeroSection.jsx
+    |-- data
+        |-- homeFleet.js
+        |-- nav.js
+        |-- site.js
+    |-- fonts
+        |-- Bellefair-Regular.woff2
+        |-- Sansation-Regular.woff2
+    |-- lib
+        |-- cn.js
+        |-- motion.js
+        |-- seo.js
+|-- style.css

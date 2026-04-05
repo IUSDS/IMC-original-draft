@@ -1,0 +1,345 @@
+/*
+ ╔══════════════════════════════════════════════════════════════╗
+ ║  IMC PRESTIGE — LUXURY LANDING  ·  style.css                ║
+ ║  #000 bg · #fff text · #d4af37 gold/platinum accent          ║
+ ║  Inter (300/400/700) · uppercase tracking · editorial look   ║
+ ╚══════════════════════════════════════════════════════════════╝
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap');
+
+/* ── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: #000;
+  color: #fff;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 300;
+  scroll-behavior: auto; /* Lenis owns smoothness */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 1px; background: #000; }
+::-webkit-scrollbar-thumb    { background: #d4af37; }
+
+/* ── CSS Tokens ─────────────────────────────────────────── */
+:root {
+  --gold:   #d4af37;
+  --white:  #ffffff;
+  --black:  #000000;
+  --muted:  rgba(255, 255, 255, 0.42);
+  --glass:  rgba(255, 255, 255, 0.025);
+  --border: rgba(255, 255, 255, 0.10);
+}
+
+/* ─────────────────────────────────────────────────────────
+   VIDEO BACKGROUND
+   Fixed at z-index -1, fills viewport, cinematic vignette
+   ───────────────────────────────────────────────────────── */
+.video-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  /* Fallback gradient when video hasn't loaded */
+  background: linear-gradient(135deg, #0a0a0a 0%, #111 40%, #080808 100%);
+}
+
+.video-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Cinematic radial + edge vignette */
+.video-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 72% 62% at 50% 50%,
+      transparent 0%,
+      rgba(0, 0, 0, 0.60) 100%),
+    linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.28) 0%,
+      transparent 14%,
+      transparent 84%,
+      rgba(0, 0, 0, 0.55) 100%);
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────────────────
+   PROGRESS BAR
+   ───────────────────────────────────────────────────────── */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 1000;
+}
+
+/* ─────────────────────────────────────────────────────────
+   NAVIGATION
+   Transparent overlay, fixed position
+   ───────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 4rem;
+}
+
+.nav__logo {
+  font-size: 0.70rem;
+  font-weight: 400;
+  letter-spacing: 0.40em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.nav__logo em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.nav__links {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav__links a {
+  font-size: 0.61rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.nav__links a:hover { color: var(--gold); }
+
+/* ─────────────────────────────────────────────────────────
+   SCROLL HINT  (animated mouse icon + label)
+   ───────────────────────────────────────────────────────── */
+.scroll-hint {
+  position: fixed;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  z-index: 100;
+  pointer-events: none;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.scroll-hint.is-gone { opacity: 0; visibility: hidden; }
+
+.scroll-hint span {
+  font-size: 0.56rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-hint__mouse {
+  width: 1.1rem;
+  height: 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9px;
+  display: flex;
+  justify-content: center;
+  padding-top: 0.28rem;
+}
+
+.scroll-hint__dot {
+  width: 2px;
+  height: 5px;
+  background: var(--gold);
+  border-radius: 2px;
+  animation: dot-scroll 1.6s ease-in-out infinite;
+}
+
+@keyframes dot-scroll {
+  0%   { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(7px); opacity: 0; }
+}
+
+/* ─────────────────────────────────────────────────────────
+   SCROLL CONTAINER  (stacks content above fixed video)
+   ───────────────────────────────────────────────────────── */
+.scroll-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Full-viewport gaps give the video room to scrub */
+.gap { height: 100vh; }
+
+/* ─────────────────────────────────────────────────────────
+   SCENES  (sections with alternating alignment)
+   Center → Left → Right → Center → Left
+   ───────────────────────────────────────────────────────── */
+.scene {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 14vh 8vw;
+}
+
+.scene--center { justify-content: center;    text-align: center; }
+.scene--left   { justify-content: flex-start; text-align: left;   }
+.scene--right  { justify-content: flex-end;   text-align: right;  }
+
+/* ─────────────────────────────────────────────────────────
+   CONTENT BLOCK
+   GSAP sets initial y/opacity; no CSS hidden state needed
+   ───────────────────────────────────────────────────────── */
+.block {
+  max-width: 560px;
+  will-change: transform, opacity;
+}
+
+/* Gold rule */
+.block__rule {
+  border: none;
+  height: 1px;
+  width: 2.4rem;
+  background: var(--gold);
+  opacity: 0.72;
+  margin-bottom: 1.75rem;
+}
+
+.scene--right .block__rule { margin-left: auto; }
+
+/* Overline label */
+.block__label {
+  display: block;
+  font-size: 0.61rem;
+  font-weight: 400;
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+
+/* Display heading — ultra-thin, uppercase, tight leading */
+.block__heading {
+  font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+}
+
+.block__heading strong {
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+}
+
+/* Body copy — airy, readable */
+.block__body {
+  font-size: clamp(0.83rem, 1.4vw, 0.95rem);
+  font-weight: 300;
+  line-height: 1.90;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  margin-bottom: 2rem;
+  max-width: 440px;
+}
+
+.scene--center .block__body { margin-inline: auto; }
+.scene--right  .block__body { margin-left: auto;   }
+
+/* ── CTA Button — glassmorphic border pill ── */
+.block__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.61rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  padding: 0.875rem 1.75rem;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    border-color 0.30s ease,
+    background   0.30s ease,
+    color        0.30s ease;
+}
+
+.block__cta span { transition: transform 0.30s ease; }
+
+.block__cta:hover {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.07);
+  color: var(--gold);
+}
+
+.block__cta:hover span { transform: translateX(6px); }
+
+/* ── Stats row ── */
+.block__stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2.75rem;
+}
+
+.scene--center .block__stats { justify-content: center;   }
+.scene--right  .block__stats { justify-content: flex-end; }
+
+.stat-num {
+  display: block;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  color: var(--gold);
+}
+
+.stat-lbl {
+  display: block;
+  font-size: 0.57rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+/* ─────────────────────────────────────────────────────────
+   RESPONSIVE
+   ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .nav       { padding: 1.5rem 1.75rem; }
+  .nav__links { display: none; }
+  .scene     { padding: 10vh 6vw; }
+  .gap       { height: 60vh; }
+  .block__stats { gap: 1.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint__dot { animation: none; }
+}
